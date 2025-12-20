@@ -1,20 +1,26 @@
 class Boss extends Phaser.Physics.Arcade.Sprite {
     constructor(scene, x, y) {
-        super(scene, x, y, 'enemy'); // Using enemy texture for now
+        // Use boss-sprite if available, otherwise fall back to enemy
+        const texture = scene.textures.exists('boss-sprite') ? 'boss-sprite' : 'enemy';
+        super(scene, x, y, texture);
 
         scene.add.existing(this);
         scene.physics.add.existing(this);
 
         // Boss properties
-        this.maxHealth = 50;
+        this.maxHealth = 60; // Increased health for Contra-style challenge
         this.health = this.maxHealth;
         this.damage = 2;
-        this.speed = 60;
+        this.speed = 70;
         this.isActive = false;
 
-        // Scale up to make boss bigger
-        this.setScale(3);
-        this.setTint(0xff00ff); // Purple tint to distinguish from normal enemies
+        // Scale appropriately based on texture
+        if (texture === 'boss-sprite') {
+            this.setScale(1.3); // Boss sprite is already large
+        } else {
+            this.setScale(3);
+            this.setTint(0xff00ff); // Purple tint for placeholder
+        }
 
         // Attack patterns
         this.attackTimer = 0;

@@ -26,10 +26,14 @@ class GameScene extends Phaser.Scene {
             runChildUpdate: true
         });
 
-        // Spawn initial enemies
-        this.spawnEnemy(400, 500);
-        this.spawnEnemy(600, 500);
-        this.spawnEnemy(800, 500);
+        // Create turrets group
+        this.turrets = this.physics.add.group({
+            classType: Turret,
+            runChildUpdate: true
+        });
+
+        // Spawn strategic enemy placement (Contra-style)
+        this.spawnContraEnemies();
 
         // Create bullets group
         this.bullets = this.physics.add.group({
@@ -64,8 +68,10 @@ class GameScene extends Phaser.Scene {
         this.physics.add.collider(this.powerUps, this.platforms);
         this.physics.add.collider(this.boss, this.platforms);
         this.physics.add.overlap(this.bullets, this.enemies, this.bulletHitEnemy, null, this);
+        this.physics.add.overlap(this.bullets, this.turrets, this.bulletHitTurret, null, this);
         this.physics.add.overlap(this.bullets, this.boss, this.bulletHitBoss, null, this);
         this.physics.add.overlap(this.player, this.enemies, this.playerHitEnemy, null, this);
+        this.physics.add.overlap(this.player, this.turrets, this.playerHitEnemy, null, this);
         this.physics.add.overlap(this.player, this.boss, this.playerHitEnemy, null, this);
         this.physics.add.overlap(this.player, this.powerUps, this.collectPowerUp, null, this);
 
@@ -100,23 +106,101 @@ class GameScene extends Phaser.Scene {
     createLevel() {
         this.platforms = this.physics.add.staticGroup();
 
-        // Ground
+        // Ground - full length
         for (let i = 0; i < 100; i++) {
             this.platforms.create(i * 32, 568, 'ground');
         }
 
-        // Platforms
-        for (let i = 10; i < 15; i++) {
-            this.platforms.create(i * 32, 450, 'platform');
+        // Contra-style level design - Section 1 (Start area)
+        // Low platforms
+        for (let i = 8; i < 12; i++) {
+            this.platforms.create(i * 32, 480, 'platform');
+        }
+
+        // Section 2 - Multi-tier platforms (vertical combat)
+        for (let i = 18; i < 23; i++) {
+            this.platforms.create(i * 32, 420, 'platform');
         }
         for (let i = 20; i < 25; i++) {
+            this.platforms.create(i * 32, 320, 'platform');
+        }
+
+        // Section 3 - Gap with single platform (precision jump)
+        for (let i = 30; i < 34; i++) {
+            this.platforms.create(i * 32, 380, 'platform');
+        }
+
+        // Section 4 - Staircase pattern
+        for (let i = 38; i < 42; i++) {
+            this.platforms.create(i * 32, 460, 'platform');
+        }
+        for (let i = 42; i < 46; i++) {
+            this.platforms.create(i * 32, 380, 'platform');
+        }
+        for (let i = 46; i < 50; i++) {
+            this.platforms.create(i * 32, 300, 'platform');
+        }
+
+        // Section 5 - High platforms (turret positions)
+        for (let i = 55; i < 60; i++) {
+            this.platforms.create(i * 32, 250, 'platform');
+        }
+
+        // Section 6 - Final approach to boss
+        for (let i = 65; i < 70; i++) {
+            this.platforms.create(i * 32, 400, 'platform');
+        }
+        for (let i = 72; i < 77; i++) {
+            this.platforms.create(i * 32, 320, 'platform');
+        }
+
+        // Boss arena platforms
+        for (let i = 85; i < 90; i++) {
             this.platforms.create(i * 32, 350, 'platform');
         }
-        for (let i = 30; i < 35; i++) {
-            this.platforms.create(i * 32, 450, 'platform');
-        }
-        for (let i = 40; i < 50; i++) {
-            this.platforms.create(i * 32, 300, 'platform');
+    }
+
+    spawnContraEnemies() {
+        // Section 1 - Intro enemies
+        this.spawnEnemy(450, 500);
+        this.spawnEnemy(550, 500);
+
+        // Section 2 - Platform guards
+        this.spawnEnemy(700, 450);
+        this.spawnEnemy(800, 340);
+
+        // Turret placements
+        this.spawnTurret(640, 404); // On mid platform
+        this.spawnTurret(1000, 548); // Ground level
+
+        // Section 3 - Ambush
+        this.spawnEnemy(1100, 500);
+        this.spawnEnemy(1150, 500);
+
+        // Section 4 - Staircase defenders
+        this.spawnEnemy(1300, 444);
+        this.spawnTurret(1500, 364); // On platform
+
+        // Section 5 - High ground turrets
+        this.spawnTurret(1760, 234); // Elevated turret
+        this.spawnTurret(1900, 234); // Elevated turret
+
+        // Section 6 - Final wave before boss
+        this.spawnEnemy(2100, 500);
+        this.spawnEnemy(2200, 384);
+        this.spawnTurret(2300, 304);
+
+        // Power-up strategic placement
+        this.spawnPowerUp(650, 400);
+        this.spawnPowerUp(1050, 360);
+        this.spawnPowerUp(1800, 200);
+        this.spawnPowerUp(2250, 280);
+    }
+
+    spawnTurret(x, y) {
+        const turret = this.turrets.get(x, y);
+        if (turret) {
+            turret.spawn(x, y);
         }
     }
 
@@ -152,8 +236,8 @@ class GameScene extends Phaser.Scene {
             this.spawnBoss();
         }
 
-        // Spawn enemies randomly (but not during boss fight)
-        if (!this.bossSpawned && Phaser.Math.Between(0, 200) === 1) {
+        // Reduced random enemy spawning for Contra-style (mostly pre-placed enemies)
+        if (!this.bossSpawned && Phaser.Math.Between(0, 400) === 1 && this.player.x > 500) {
             const spawnX = this.cameras.main.scrollX + 850;
             this.spawnEnemy(spawnX, 500);
         }
@@ -203,6 +287,23 @@ class GameScene extends Phaser.Scene {
         if (boss.isActive) {
             bullet.destroy();
             boss.takeDamage(1);
+        }
+    }
+
+    bulletHitTurret(bullet, turret) {
+        if (turret.active) {
+            bullet.destroy();
+            turret.takeDamage(1);
+
+            if (turret.health <= 0) {
+                this.score += 200; // Turrets worth more points
+                this.scoreText.setText('Score: ' + this.score);
+
+                // Higher chance to drop power-up from turrets
+                if (Phaser.Math.Between(0, 100) < 50) {
+                    this.spawnPowerUp(turret.x, turret.y);
+                }
+            }
         }
     }
 

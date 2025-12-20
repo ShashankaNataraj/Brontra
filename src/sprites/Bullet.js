@@ -8,30 +8,39 @@ class Bullet extends Phaser.Physics.Arcade.Sprite {
         this.setActive(false);
         this.setVisible(false);
 
-        this.speed = 400;
+        this.speed = 450;
         this.damage = 1;
+        this.lifespan = 2000; // ms
+        this.bornTime = 0;
     }
 
-    fire(x, y, facingRight) {
+    fire(x, y, dirX, dirY) {
         this.setPosition(x, y);
         this.setActive(true);
         this.setVisible(true);
+        this.bornTime = Date.now();
 
-        // Set bullet velocity based on direction
-        if (facingRight) {
-            this.setVelocityX(this.speed);
-        } else {
-            this.setVelocityX(-this.speed);
-        }
+        // Set bullet velocity based on direction (8-directional)
+        this.setVelocity(dirX * this.speed, dirY * this.speed);
 
-        this.setVelocityY(0);
+        // Rotate bullet sprite to match direction
+        this.rotation = Math.atan2(dirY, dirX);
     }
 
     update() {
-        // Destroy bullet if it goes off screen
-        if (this.x < this.scene.cameras.main.scrollX - 50 ||
-            this.x > this.scene.cameras.main.scrollX + 850) {
-            this.destroy();
+        if (!this.active) return;
+
+        // Destroy bullet if it goes off screen or exceeds lifespan
+        const camera = this.scene.cameras.main;
+        const age = Date.now() - this.bornTime;
+
+        if (age > this.lifespan ||
+            this.x < camera.scrollX - 100 ||
+            this.x > camera.scrollX + 900 ||
+            this.y < -50 ||
+            this.y > 650) {
+            this.setActive(false);
+            this.setVisible(false);
         }
     }
 
