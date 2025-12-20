@@ -19,6 +19,7 @@ class Bullet extends Phaser.Physics.Arcade.Sprite {
         this.setActive(true);
         this.setVisible(true);
         this.bornTime = Date.now();
+        this.clearTint(); // Clear any previous tint
 
         // Set bullet velocity based on direction (8-directional)
         this.setVelocity(dirX * this.speed, dirY * this.speed);
@@ -41,6 +42,7 @@ class Bullet extends Phaser.Physics.Arcade.Sprite {
             this.y > 650) {
             this.setActive(false);
             this.setVisible(false);
+            this.clearTint(); // Clear any tints when deactivating
         }
     }
 

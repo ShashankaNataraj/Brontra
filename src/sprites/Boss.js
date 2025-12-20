@@ -15,11 +15,12 @@ class Boss extends Phaser.Physics.Arcade.Sprite {
         this.isActive = false;
 
         // Scale appropriately based on texture
-        if (texture === 'boss-sprite') {
-            this.setScale(1.3); // Boss sprite is already large
-        } else {
+        this.usePlaceholder = (texture !== 'boss-sprite');
+        if (this.usePlaceholder) {
             this.setScale(3);
             this.setTint(0xff00ff); // Purple tint for placeholder
+        } else {
+            this.setScale(1.3); // Boss sprite is already large
         }
 
         // Attack patterns
@@ -169,7 +170,11 @@ class Boss extends Phaser.Physics.Arcade.Sprite {
 
         this.scene.time.delayedCall(800, () => {
             this.setVelocityX(this.speed * this.moveDirection);
-            this.setTint(0xff00ff);
+            if (this.usePlaceholder) {
+                this.setTint(0xff00ff);
+            } else {
+                this.clearTint();
+            }
         });
     }
 
@@ -190,6 +195,8 @@ class Boss extends Phaser.Physics.Arcade.Sprite {
                 Math.sin(angle) * 250
             );
             bullet.setTint(0xff00ff); // Purple bullets for boss
+            bullet.rotation = angle;
+            bullet.bornTime = Date.now();
         }
     }
 
@@ -200,7 +207,11 @@ class Boss extends Phaser.Physics.Arcade.Sprite {
         // Flash effect
         this.setTint(0xffffff);
         this.scene.time.delayedCall(100, () => {
-            this.setTint(0xff00ff);
+            if (this.usePlaceholder) {
+                this.setTint(0xff00ff);
+            } else {
+                this.clearTint();
+            }
         });
 
         if (this.health <= 0) {

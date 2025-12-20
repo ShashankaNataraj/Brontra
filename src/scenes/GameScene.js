@@ -285,14 +285,18 @@ class GameScene extends Phaser.Scene {
 
     bulletHitBoss(bullet, boss) {
         if (boss.isActive) {
-            bullet.destroy();
+            bullet.setActive(false);
+            bullet.setVisible(false);
+            bullet.clearTint();
             boss.takeDamage(1);
         }
     }
 
     bulletHitTurret(bullet, turret) {
         if (turret.active) {
-            bullet.destroy();
+            bullet.setActive(false);
+            bullet.setVisible(false);
+            bullet.clearTint();
             turret.takeDamage(1);
 
             if (turret.health <= 0) {
@@ -308,7 +312,9 @@ class GameScene extends Phaser.Scene {
     }
 
     bulletHitEnemy(bullet, enemy) {
-        bullet.destroy();
+        bullet.setActive(false);
+        bullet.setVisible(false);
+        bullet.clearTint();
         enemy.takeDamage(1);
 
         if (enemy.health <= 0) {
