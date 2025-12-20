@@ -1,0 +1,19 @@
+{
+  "name": "brontra",
+  "version": "1.0.0",
+  "description": "A side-scrolling action game inspired by Contra: Hard Corps",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "npx http-server -c-1 -p 8080",
+    "dev": "npx http-server -c-1 -p 8080"
+  },
+  "keywords": ["game", "phaser", "contra", "action", "side-scroller"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "phaser": "^3.70.0"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
