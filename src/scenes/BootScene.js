@@ -265,9 +265,19 @@ class BootScene extends Phaser.Scene {
         powerUpGraphics.fillStyle(0x00ffff, 0.3);
         powerUpGraphics.fillCircle(8, 8, 9);
 
-        // Main body
+        // Main body - draw star manually
         powerUpGraphics.fillStyle(0x00ffff, 1);
-        powerUpGraphics.fillStar(8, 8, 5, 7, 4);
+        // Create star points
+        const points = [];
+        const outerRadius = 7;
+        const innerRadius = 4;
+        for (let i = 0; i < 10; i++) {
+            const angle = (i * Math.PI * 2 / 10) - Math.PI / 2;
+            const radius = i % 2 === 0 ? outerRadius : innerRadius;
+            points.push(8 + Math.cos(angle) * radius);
+            points.push(8 + Math.sin(angle) * radius);
+        }
+        powerUpGraphics.fillPoints(points, true);
 
         // Inner core
         powerUpGraphics.fillStyle(0xffffff, 1);

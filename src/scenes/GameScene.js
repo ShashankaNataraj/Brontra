@@ -32,9 +32,6 @@ class GameScene extends Phaser.Scene {
             runChildUpdate: true
         });
 
-        // Spawn strategic enemy placement (Contra-style)
-        this.spawnContraEnemies();
-
         // Create bullets group
         this.bullets = this.physics.add.group({
             classType: Bullet,
@@ -48,10 +45,8 @@ class GameScene extends Phaser.Scene {
             maxSize: 10
         });
 
-        // Spawn some power-ups
-        this.spawnPowerUp(500, 400);
-        this.spawnPowerUp(900, 300);
-        this.spawnPowerUp(1400, 400);
+        // Spawn strategic enemy placement (Contra-style) - AFTER creating groups
+        this.spawnContraEnemies();
 
         // Create boss (but don't activate yet)
         this.boss = new Boss(this, 2800, 400);

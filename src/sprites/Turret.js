@@ -84,7 +84,8 @@ class Turret extends Phaser.Physics.Arcade.Sprite {
             this.x, this.y,
             player.x, player.y
         );
-        this.rotation = Phaser.Math.Lerp(this.rotation, angleToPlayer, 0.05);
+        // Manual lerp: current + (target - current) * amount
+        this.rotation = this.rotation + (angleToPlayer - this.rotation) * 0.05;
     }
 
     shoot() {

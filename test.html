@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Error Test</title>
+</head>
+<body>
+    <h1>Testing JavaScript Load</h1>
+    <div id="errors"></div>
+    <script>
+        window.onerror = function(msg, url, line, col, error) {
+            document.getElementById('errors').innerHTML +=
+                '<p style="color:red">ERROR: ' + msg + ' at ' + url + ':' + line + '</p>';
+            return false;
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js"></script>
+    <script>console.log('Phaser loaded:', typeof Phaser);</script>
+    <script src="src/sprites/Player.js"></script>
+    <script>console.log('Player loaded:', typeof Player);</script>
+    <script src="src/sprites/Weapon.js"></script>
+    <script>console.log('Weapon loaded:', typeof Weapon);</script>
+    <script src="src/sprites/Enemy.js"></script>
+    <script>console.log('Enemy loaded:', typeof Enemy);</script>
+    <script src="src/sprites/Turret.js"></script>
+    <script>console.log('Turret loaded:', typeof Turret);</script>
+    <script src="src/sprites/Bullet.js"></script>
+    <script>console.log('Bullet loaded:', typeof Bullet);</script>
+    <script src="src/sprites/PowerUp.js"></script>
+    <script>console.log('PowerUp loaded:', typeof PowerUp);</script>
+    <script src="src/sprites/Boss.js"></script>
+    <script>console.log('Boss loaded:', typeof Boss);</script>
+    <script src="src/scenes/BootScene.js"></script>
+    <script>console.log('BootScene loaded:', typeof BootScene);</script>
+    <script src="src/scenes/GameScene.js"></script>
+    <script>console.log('GameScene loaded:', typeof GameScene);</script>
+    <script src="src/main.js"></script>
+    <script>console.log('Game initialized:', typeof game);</script>
+</body>
+</html>
