@@ -10,14 +10,14 @@ class BootScene extends Phaser.Scene {
             fill: '#fff'
         }).setOrigin(0.5);
 
-        const instructionsText = this.add.text(400, 350, 'See assets/SPRITE_DOWNLOAD_GUIDE.md for sprite setup', {
-            fontSize: '16px',
+        const instructionsText = this.add.text(400, 350, 'Enhanced graphics loaded - Optional: See assets/SPRITE_DOWNLOAD_GUIDE.md', {
+            fontSize: '14px',
             fill: '#aaa'
         }).setOrigin(0.5);
 
         // Try to load sprite sheets (will use fallback if not found)
         this.load.on('loaderror', (file) => {
-            console.log('Could not load:', file.key, '- Using placeholder graphics');
+            console.log('Could not load:', file.key, '- Using enhanced placeholder graphics');
         });
 
         // Load sprite sheets
@@ -39,8 +39,8 @@ class BootScene extends Phaser.Scene {
         const usePlaceholders = !textureManager.exists('player-sheet');
 
         if (usePlaceholders) {
-            console.log('Using placeholder graphics - download sprites for better visuals!');
-            this.createPlaceholderGraphics();
+            console.log('Using enhanced placeholder graphics');
+            this.createEnhancedPlaceholderGraphics();
         } else {
             console.log('Sprites loaded successfully!');
             this.createSpritesheetAnimations();
@@ -53,10 +53,6 @@ class BootScene extends Phaser.Scene {
     }
 
     createSpritesheetAnimations() {
-        // This will be called if sprite sheets are loaded
-        // Animation setup will be done in individual sprite classes
-        // based on the specific sprite sheet structure
-
         console.log('Sprite sheets ready for animation setup');
     }
 
@@ -77,7 +73,6 @@ class BootScene extends Phaser.Scene {
             const groundGraphics = this.add.graphics();
             groundGraphics.fillStyle(0x4a4a4a, 1);
             groundGraphics.fillRect(0, 0, 32, 32);
-            // Add grid pattern
             groundGraphics.lineStyle(1, 0x666666, 1);
             groundGraphics.strokeRect(0, 0, 32, 32);
             groundGraphics.generateTexture('ground', 32, 32);
@@ -99,77 +94,189 @@ class BootScene extends Phaser.Scene {
         this.createBackgroundLayers();
     }
 
-    createPlaceholderGraphics() {
-        // Enhanced placeholder graphics - more Contra-like appearance
-
-        // Player sprite - military soldier silhouette
+    createEnhancedPlaceholderGraphics() {
+        // ENHANCED Player sprite - detailed military soldier
         const playerGraphics = this.add.graphics();
-        playerGraphics.fillStyle(0x00aa00, 1);
-        // Body
-        playerGraphics.fillRect(8, 12, 16, 20);
-        // Head
-        playerGraphics.fillCircle(16, 10, 6);
+
         // Legs
-        playerGraphics.fillRect(10, 32, 5, 16);
-        playerGraphics.fillRect(17, 32, 5, 16);
+        playerGraphics.fillStyle(0x2a4a2a, 1);
+        playerGraphics.fillRect(10, 32, 6, 16);
+        playerGraphics.fillRect(16, 32, 6, 16);
+
+        // Body - military vest
+        playerGraphics.fillStyle(0x3a5a3a, 1);
+        playerGraphics.fillRect(8, 14, 16, 18);
+
+        // Vest detail
+        playerGraphics.fillStyle(0x4a6a4a, 1);
+        playerGraphics.fillRect(10, 16, 4, 14);
+        playerGraphics.fillRect(18, 16, 4, 14);
+
+        // Head - helmet
+        playerGraphics.fillStyle(0xd4a574, 1); // Skin tone
+        playerGraphics.fillCircle(16, 10, 5);
+        playerGraphics.fillStyle(0x3a4a3a, 1); // Helmet
+        playerGraphics.fillEllipse(16, 8, 6, 4);
+
         // Arm with gun
-        playerGraphics.fillStyle(0x888888, 1);
-        playerGraphics.fillRect(24, 16, 8, 3);
+        playerGraphics.fillStyle(0xd4a574, 1);
+        playerGraphics.fillRect(22, 18, 3, 8);
+
+        // Gun
+        playerGraphics.fillStyle(0x333333, 1);
+        playerGraphics.fillRect(24, 18, 8, 3);
+        playerGraphics.fillStyle(0x666666, 1);
+        playerGraphics.fillRect(30, 19, 2, 1);
+
         playerGraphics.generateTexture('player', 32, 48);
         playerGraphics.destroy();
 
-        // Enemy soldier sprite
+        // ENHANCED Enemy soldier sprite
         const enemyGraphics = this.add.graphics();
-        enemyGraphics.fillStyle(0xaa0000, 1);
-        // Body
-        enemyGraphics.fillRect(8, 8, 16, 16);
-        // Head
-        enemyGraphics.fillCircle(16, 6, 4);
+
         // Legs
+        enemyGraphics.fillStyle(0x4a2a2a, 1);
         enemyGraphics.fillRect(10, 24, 5, 8);
         enemyGraphics.fillRect(17, 24, 5, 8);
+
+        // Body - enemy uniform
+        enemyGraphics.fillStyle(0x5a3a3a, 1);
+        enemyGraphics.fillRect(8, 10, 16, 14);
+
+        // Armor plates
+        enemyGraphics.fillStyle(0x6a4a4a, 1);
+        enemyGraphics.fillRect(10, 12, 4, 10);
+        enemyGraphics.fillRect(18, 12, 4, 10);
+
+        // Head - enemy helmet
+        enemyGraphics.fillStyle(0xc4a070, 1);
+        enemyGraphics.fillCircle(16, 6, 4);
+        enemyGraphics.fillStyle(0x5a3a3a, 1);
+        enemyGraphics.fillEllipse(16, 5, 5, 3);
+
+        // Weapon
+        enemyGraphics.fillStyle(0x333333, 1);
+        enemyGraphics.fillRect(6, 14, 6, 2);
+
         enemyGraphics.generateTexture('enemy', 32, 32);
         enemyGraphics.destroy();
 
-        // Turret enemy
+        // ENHANCED Turret enemy - detailed mechanical turret
         const turretGraphics = this.add.graphics();
-        turretGraphics.fillStyle(0x666666, 1);
-        turretGraphics.fillRect(4, 12, 24, 12);
-        // Barrel
+
+        // Base platform
         turretGraphics.fillStyle(0x444444, 1);
-        turretGraphics.fillRect(24, 16, 12, 4);
-        // Base
-        turretGraphics.fillStyle(0x888888, 1);
         turretGraphics.fillRect(0, 24, 32, 8);
-        turretGraphics.generateTexture('turret', 32, 32);
+        turretGraphics.lineStyle(1, 0x666666, 1);
+        turretGraphics.strokeRect(0, 24, 32, 8);
+
+        // Support column
+        turretGraphics.fillStyle(0x555555, 1);
+        turretGraphics.fillRect(12, 16, 8, 8);
+
+        // Turret body - main gun housing
+        turretGraphics.fillStyle(0x666666, 1);
+        turretGraphics.fillRoundedRect(6, 12, 20, 10, 2);
+
+        // Gun barrel
+        turretGraphics.fillStyle(0x333333, 1);
+        turretGraphics.fillRect(24, 15, 10, 4);
+        turretGraphics.fillStyle(0x222222, 1);
+        turretGraphics.fillCircle(34, 17, 2);
+
+        // Details - sensors
+        turretGraphics.fillStyle(0xff0000, 0.8);
+        turretGraphics.fillCircle(10, 16, 2);
+
+        // Panel lines
+        turretGraphics.lineStyle(1, 0x888888, 1);
+        turretGraphics.strokeRect(8, 14, 16, 6);
+
+        turretGraphics.generateTexture('turret', 36, 32);
         turretGraphics.destroy();
 
-        // Boss sprite - large mech
+        // ENHANCED Boss sprite - large intimidating mech
         const bossGraphics = this.add.graphics();
-        bossGraphics.fillStyle(0xaa00aa, 1);
-        // Main body
-        bossGraphics.fillRect(20, 20, 60, 80);
-        // Head
-        bossGraphics.fillRect(35, 0, 30, 20);
-        // Arms
-        bossGraphics.fillRect(0, 40, 20, 30);
-        bossGraphics.fillRect(80, 40, 20, 30);
-        // Legs
-        bossGraphics.fillRect(25, 100, 20, 30);
-        bossGraphics.fillRect(55, 100, 20, 30);
-        // Weapons
-        bossGraphics.fillStyle(0xff0000, 1);
-        bossGraphics.fillCircle(10, 55, 8);
-        bossGraphics.fillCircle(90, 55, 8);
-        bossGraphics.generateTexture('boss-sprite', 100, 130);
+
+        // Shadow
+        bossGraphics.fillStyle(0x000000, 0.3);
+        bossGraphics.fillEllipse(50, 125, 60, 15);
+
+        // Legs - mechanical
+        bossGraphics.fillStyle(0x4a4a6a, 1);
+        bossGraphics.fillRect(25, 100, 18, 30);
+        bossGraphics.fillRect(57, 100, 18, 30);
+
+        // Leg joints
+        bossGraphics.fillStyle(0x6a6a8a, 1);
+        bossGraphics.fillCircle(34, 100, 6);
+        bossGraphics.fillCircle(66, 100, 6);
+        bossGraphics.fillCircle(34, 120, 5);
+        bossGraphics.fillCircle(66, 120, 5);
+
+        // Main body - armored
+        bossGraphics.fillStyle(0x5a3a5a, 1);
+        bossGraphics.fillRect(20, 30, 60, 70);
+
+        // Armor plating
+        bossGraphics.fillStyle(0x7a5a7a, 1);
+        bossGraphics.fillRect(22, 35, 26, 30);
+        bossGraphics.fillRect(52, 35, 26, 30);
+        bossGraphics.fillRect(30, 70, 40, 25);
+
+        // Head/Cockpit
+        bossGraphics.fillStyle(0x6a4a6a, 1);
+        bossGraphics.fillRect(35, 10, 30, 25);
+
+        // Visor
+        bossGraphics.fillStyle(0xff0000, 0.7);
+        bossGraphics.fillRect(38, 20, 24, 8);
+
+        // Arms - weapon arms
+        bossGraphics.fillStyle(0x4a3a4a, 1);
+        bossGraphics.fillRect(0, 45, 20, 12);
+        bossGraphics.fillRect(80, 45, 20, 12);
+
+        // Weapons - cannons
+        bossGraphics.fillStyle(0x333333, 1);
+        bossGraphics.fillRect(-8, 47, 12, 8);
+        bossGraphics.fillRect(96, 47, 12, 8);
+
+        // Weapon details
+        bossGraphics.fillStyle(0xff4400, 1);
+        bossGraphics.fillCircle(-2, 51, 4);
+        bossGraphics.fillCircle(102, 51, 4);
+
+        // Panel details
+        bossGraphics.lineStyle(2, 0x8a6a8a, 1);
+        bossGraphics.strokeRect(25, 40, 50, 50);
+        bossGraphics.lineStyle(1, 0x9a7a9a, 1);
+        bossGraphics.lineBetween(35, 15, 35, 30);
+        bossGraphics.lineBetween(65, 15, 65, 30);
+        bossGraphics.lineBetween(50, 15, 50, 30);
+
+        bossGraphics.generateTexture('boss-sprite', 108, 130);
         bossGraphics.destroy();
 
-        // Power-up sprite
+        // ENHANCED Power-up sprite - glowing item
         const powerUpGraphics = this.add.graphics();
+
+        // Outer glow
+        powerUpGraphics.fillStyle(0x00ffff, 0.3);
+        powerUpGraphics.fillCircle(8, 8, 9);
+
+        // Main body
         powerUpGraphics.fillStyle(0x00ffff, 1);
-        powerUpGraphics.fillStar(8, 8, 5, 8, 4);
-        powerUpGraphics.lineStyle(2, 0xffffff, 1);
-        powerUpGraphics.strokeCircle(8, 8, 7);
+        powerUpGraphics.fillStar(8, 8, 5, 7, 4);
+
+        // Inner core
+        powerUpGraphics.fillStyle(0xffffff, 1);
+        powerUpGraphics.fillCircle(8, 8, 3);
+
+        // Border
+        powerUpGraphics.lineStyle(1.5, 0xffffff, 1);
+        powerUpGraphics.strokeCircle(8, 8, 6);
+
         powerUpGraphics.generateTexture('powerup', 16, 16);
         powerUpGraphics.destroy();
     }
@@ -179,10 +286,17 @@ class BootScene extends Phaser.Scene {
 
         // Create background textures if not loaded
         if (!textureManager.exists('level1-bg') && !textureManager.exists('bg-sky')) {
-            // Sky background - darker, more industrial
+            // Sky background - war-torn battlefield atmosphere
             const skyGraphics = this.add.graphics();
-            skyGraphics.fillGradientStyle(0x1a0a0a, 0x1a0a0a, 0x3a1a1a, 0x3a1a1a, 1);
+            skyGraphics.fillGradientStyle(0x3a1a1a, 0x3a1a1a, 0x5a2a2a, 0x5a2a2a, 1);
             skyGraphics.fillRect(0, 0, 800, 600);
+
+            // Smoke clouds
+            skyGraphics.fillStyle(0x2a2a2a, 0.3);
+            skyGraphics.fillEllipse(200, 100, 150, 60);
+            skyGraphics.fillEllipse(500, 150, 200, 80);
+            skyGraphics.fillEllipse(650, 80, 120, 50);
+
             skyGraphics.generateTexture('bg-sky', 800, 600);
             skyGraphics.destroy();
         }
@@ -192,14 +306,13 @@ class BootScene extends Phaser.Scene {
             const cityGraphics = this.add.graphics();
             cityGraphics.fillStyle(0x2a1a1a, 1);
             for (let i = 0; i < 5; i++) {
-                // Jagged building shapes
                 const x = i * 200;
                 cityGraphics.beginPath();
                 cityGraphics.moveTo(x, 600);
-                cityGraphics.lineTo(x + 50, 450);
-                cityGraphics.lineTo(x + 70, 420);
-                cityGraphics.lineTo(x + 90, 460);
-                cityGraphics.lineTo(x + 140, 480);
+                cityGraphics.lineTo(x + 50, 450 - Phaser.Math.Between(0, 30));
+                cityGraphics.lineTo(x + 70, 420 - Phaser.Math.Between(0, 40));
+                cityGraphics.lineTo(x + 90, 460 - Phaser.Math.Between(0, 20));
+                cityGraphics.lineTo(x + 140, 480 - Phaser.Math.Between(0, 30));
                 cityGraphics.lineTo(x + 200, 600);
                 cityGraphics.closePath();
                 cityGraphics.fillPath();
@@ -209,26 +322,41 @@ class BootScene extends Phaser.Scene {
         }
 
         if (!textureManager.exists('bg-buildings')) {
-            // Industrial structures
+            // Industrial war structures
             const structuresGraphics = this.add.graphics();
-            structuresGraphics.fillStyle(0x4a2a2a, 1);
+            structuresGraphics.fillStyle(0x3a2a2a, 1);
             for (let i = 0; i < 8; i++) {
                 const height = Phaser.Math.Between(150, 250);
                 const x = i * 120;
+
                 // Buildings
                 structuresGraphics.fillRect(x, 600 - height, 80, height);
-                // Windows
-                structuresGraphics.fillStyle(0xffaa00, 0.3);
+
+                // Damaged sections
+                structuresGraphics.fillStyle(0x2a1a1a, 1);
+                if (Phaser.Math.Between(0, 1)) {
+                    structuresGraphics.fillRect(
+                        x + Phaser.Math.Between(10, 30),
+                        600 - height + Phaser.Math.Between(20, 60),
+                        Phaser.Math.Between(20, 40),
+                        Phaser.Math.Between(30, 60)
+                    );
+                }
+
+                // Windows - some lit, some dark
+                structuresGraphics.fillStyle(Phaser.Math.Between(0, 2) ? 0xffaa00 : 0x1a1a1a, 0.4);
                 for (let w = 0; w < 3; w++) {
                     for (let h = 0; h < 5; h++) {
-                        structuresGraphics.fillRect(
-                            x + 10 + w * 20,
-                            600 - height + 20 + h * 30,
-                            10, 15
-                        );
+                        if (Phaser.Math.Between(0, 3) !== 0) {
+                            structuresGraphics.fillRect(
+                                x + 10 + w * 20,
+                                600 - height + 20 + h * 30,
+                                10, 15
+                            );
+                        }
                     }
                 }
-                structuresGraphics.fillStyle(0x4a2a2a, 1);
+                structuresGraphics.fillStyle(0x3a2a2a, 1);
             }
             structuresGraphics.generateTexture('bg-buildings', 800, 600);
             structuresGraphics.destroy();
