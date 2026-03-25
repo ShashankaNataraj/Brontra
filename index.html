@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brontra</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    canvas { display: block; image-rendering: pixelated; }
+  </style>
+</head>
+<body>
+  <!-- Phaser 3 (local build from node_modules) -->
+  <script src="node_modules/phaser/dist/phaser.min.js"></script>
+
+  <!-- Game sprites (load order matters – dependencies first) -->
+  <script src="src/sprites/Bullet.js"></script>
+  <script src="src/sprites/Weapon.js"></script>
+  <script src="src/sprites/PowerUp.js"></script>
+  <script src="src/sprites/Player.js"></script>
+  <script src="src/sprites/Enemy.js"></script>
+  <script src="src/sprites/Turret.js"></script>
+  <script src="src/sprites/Boss.js"></script>
+
+  <!-- Game scenes -->
+  <script src="src/scenes/BootScene.js"></script>
+  <script src="src/scenes/GameScene.js"></script>
+
+  <!-- Entry point -->
+  <script src="src/main.js"></script>
+</body>
+</html>
