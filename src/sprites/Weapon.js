@@ -46,8 +46,9 @@ class Weapon {
         if (now - this.lastFired < cfg.rate) return false;
         this.lastFired = now;
 
+        // Avoid sqrt for the common zero-vector guard
+        if (dirX === 0 && dirY === 0) return false;
         const len = Math.sqrt(dirX * dirX + dirY * dirY);
-        if (len === 0) return false;
         dirX /= len;
         dirY /= len;
 

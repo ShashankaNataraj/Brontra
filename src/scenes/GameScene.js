@@ -252,33 +252,40 @@ class GameScene extends Phaser.Scene {
         this.physics.add.collider(this.enemyList, this.platforms);
         this.physics.add.collider(this.boss,      this.platforms);
 
+        // ── Callback argument order note ──────────────────────────────────────
+        // When overlap(ArcadeGroup, target, cb) is called, Phaser internally
+        // dispatches via collideSpriteVsGroup(target_sprite, group, cb).
+        // The callback therefore always receives (target_sprite, group_member).
+        // Concretely: the non-Group argument (enemy/turret/boss/player) is cb[0]
+        // and the bullet (Group member) is cb[1].  Reversing the names causes a
+        // runtime "xxx.kill is not a function" error.
+        // ─────────────────────────────────────────────────────────────────────
+
         // Player bullets → enemies
-        // Phaser overlap(Group, array): callback(array-sprite, group-member)
-        // so enemy comes first, bullet second
         this.physics.add.overlap(plb, this.enemyList, (enemy, bullet) => {
             bullet.kill();
             if (enemy.alive) enemy.takeDamage(bullet.damage, bullet.x);
         });
 
-        // Player bullets → turrets  (same ordering rule)
+        // Player bullets → turrets
         this.physics.add.overlap(plb, this.turretList, (turret, bullet) => {
             bullet.kill();
             if (turret.alive) turret.takeDamage(bullet.damage, bullet.x);
         });
 
-        // Player bullets → boss  (Group vs single sprite → same rule)
+        // Player bullets → boss
         this.physics.add.overlap(plb, this.boss, (boss, bullet) => {
             bullet.kill();
             if (boss.alive) boss.takeDamage(bullet.damage);
         });
 
-        // Enemy bullets → player  (eb Group vs pl sprite → player first, bullet second)
+        // Enemy bullets → player  (eb is the Group, pl is the sprite)
         this.physics.add.overlap(eb, pl, (player, bullet) => {
             bullet.kill();
             player.takeDamage(bullet.damage);
         });
 
-        // Power-ups → player
+        // Power-ups → player  (both non-Group sprites: callback order matches arg order)
         this.physics.add.overlap(pl, this.powerUpList, (player, pu) => {
             pu.collect(player);
         });

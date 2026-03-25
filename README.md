@@ -50,7 +50,7 @@ python -m http.server 8080
 
 **Option 3 – any static file server**  
 Serve the repository root and open `index.html`.  
-Phaser 3 is loaded from the jsDelivr CDN – an internet connection is required on first load.
+Phaser 3 is bundled inside `node_modules/` and served locally — **`npm install` is required before first run**.
 
 ---
 

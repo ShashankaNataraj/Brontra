@@ -101,8 +101,10 @@ class Boss extends Phaser.Physics.Arcade.Sprite {
     _updateMovement(player, ph, time) {
         if (this.charging) return;
 
-        const speed = ph === 1 ? 50 : ph === 2 ? 80 : 110;
-        const moveInterval = 2200 - ph * 400;
+        const MOVE_SPEEDS    = [50, 80, 110];        // speed per phase index
+        const MOVE_INTERVALS = [2200, 1800, 1400];   // ms between direction changes
+        const speed        = MOVE_SPEEDS[ph - 1];
+        const moveInterval = MOVE_INTERVALS[ph - 1];
 
         if (time - this.lastMove > moveInterval) {
             this.lastMove = time;
